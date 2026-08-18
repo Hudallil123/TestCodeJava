@@ -121,7 +121,7 @@ WHERE p.stock > 0
 
     // DTO Projection
     @Query("""
-    SELECT new com.example.dto.ProductDashboard(
+    SELECT new com.example.TestCode.dto.product.ProductDashboard(
         p.name,
         p.price
     )
@@ -139,7 +139,7 @@ WHERE p.id=:id
     Optional<Product> findByIdForUpdate(Long id);
 
     @Query("""
-    SELECT new com.example.dto.ProductStockStatus(
+    SELECT new com.example.TestCode.dto.product.ProductStockStatus(
         p.name,
         p.stock,
         CASE

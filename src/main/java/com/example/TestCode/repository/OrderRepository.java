@@ -50,18 +50,18 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             OrderStatus status
     );
 
-    @Query("""
-    SELECT new com.example.dto.UserOrderSummary(
-        u.name,
-        COUNT(o.id)
-    )
-    FROM User u
-    JOIN u.orders o
-    GROUP BY u.name
-    HAVING COUNT(o.id) > :minimumOrder
-""")
-    List<UserOrderSummary> findUserOrderSummary(
-            @Param("minimumOrder")
-            Long minimumOrder
-    );
+//    @Query("""
+//    SELECT new com.example.TestCode.dto.user.UserOrderSummary(
+//        u.name,
+//        COUNT(o.id)
+//    )
+//    FROM User u
+//    JOIN u.orders o
+//    GROUP BY u.name
+//    HAVING COUNT(o.id) > :minimumOrder
+//""")
+//    List<UserOrderSummary> findUserOrderSummary(
+//            @Param("minimumOrder")
+//            Long minimumOrder
+//    );
 }
