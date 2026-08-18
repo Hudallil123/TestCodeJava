@@ -1,8 +1,8 @@
 package com.example.TestCode.client;
 
 import com.example.TestCode.config.FeignConfig;
-import com.example.TestCode.dto.PaymentRequest;
-import com.example.TestCode.dto.PaymentResponse;
+import com.example.TestCode.dto.order.PaymentRequest;
+import com.example.TestCode.dto.order.PaymentResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

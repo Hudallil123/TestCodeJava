@@ -1,9 +1,9 @@
 package com.example.TestCode.service.product;
 
 import com.example.TestCode.constant.MessageConstants;
-import com.example.TestCode.dto.ProductFilter;
-import com.example.TestCode.dto.ProductRequest;
-import com.example.TestCode.dto.ProductResponse;
+import com.example.TestCode.dto.product.ProductFilter;
+import com.example.TestCode.dto.product.ProductRequest;
+import com.example.TestCode.dto.product.ProductResponse;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.entity.Product;
 import com.example.TestCode.exception.DuplicateResourceException;

@@ -1,10 +1,9 @@
-package com.example.TestCode.dto;
+package com.example.TestCode.dto.product;
 
 import lombok.Builder;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Data
 @Builder

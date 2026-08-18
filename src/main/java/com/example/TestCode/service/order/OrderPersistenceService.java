@@ -2,7 +2,7 @@ package com.example.TestCode.service.order;
 
 import com.example.TestCode.constant.MessageConstants;
 import com.example.TestCode.constant.OrderStatus;
-import com.example.TestCode.dto.OrderRequest;
+import com.example.TestCode.dto.order.OrderRequest;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.entity.Product;
 import com.example.TestCode.entity.User;

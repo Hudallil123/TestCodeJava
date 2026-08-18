@@ -2,8 +2,8 @@ package com.example.TestCode.controller;
 
 import com.example.TestCode.constant.MessageConstants;
 import com.example.TestCode.dto.ApiResponse;
-import com.example.TestCode.dto.OrderRequest;
-import com.example.TestCode.dto.OrderResponse;
+import com.example.TestCode.dto.order.OrderRequest;
+import com.example.TestCode.dto.order.OrderResponse;
 import com.example.TestCode.service.order.OrderService;
 import com.example.TestCode.util.ApiResponseUtil;
 import com.example.TestCode.util.PageUtil;

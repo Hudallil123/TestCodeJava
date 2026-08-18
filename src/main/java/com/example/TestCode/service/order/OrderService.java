@@ -1,7 +1,7 @@
 package com.example.TestCode.service.order;
 
-import com.example.TestCode.dto.OrderRequest;
-import com.example.TestCode.dto.OrderResponse;
+import com.example.TestCode.dto.order.OrderRequest;
+import com.example.TestCode.dto.order.OrderResponse;
 import com.example.TestCode.service.user.UserOrderProjection;
 import org.springframework.data.domain.Page;
 

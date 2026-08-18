@@ -1,9 +1,8 @@
 package com.example.TestCode.service;
 
 import com.example.TestCode.client.PaymentClient;
-import com.example.TestCode.dto.PaymentRequest;
-import com.example.TestCode.dto.PaymentResponse;
-import com.example.TestCode.exception.PaymentRejectedException;
+import com.example.TestCode.dto.order.PaymentRequest;
+import com.example.TestCode.dto.order.PaymentResponse;
 import com.example.TestCode.exception.PaymentServiceUnavailableException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,8 +10,6 @@ import org.springframework.stereotype.Service;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
-
-import java.math.BigDecimal;
 
 @Service
 @RequiredArgsConstructor

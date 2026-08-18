@@ -1,4 +1,4 @@
-package com.example.TestCode.dto;
+package com.example.TestCode.dto.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

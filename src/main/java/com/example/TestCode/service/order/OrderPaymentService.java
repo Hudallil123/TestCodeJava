@@ -1,7 +1,7 @@
 package com.example.TestCode.service.order;
 
 import com.example.TestCode.constant.OrderStatus;
-import com.example.TestCode.dto.PaymentResponse;
+import com.example.TestCode.dto.order.PaymentResponse;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.repository.OrderRepository;
 import jakarta.transaction.Transactional;

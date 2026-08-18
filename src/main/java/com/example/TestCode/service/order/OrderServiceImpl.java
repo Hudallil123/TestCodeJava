@@ -1,10 +1,10 @@
 package com.example.TestCode.service.order;
 
 import com.example.TestCode.constant.MessageConstants;
-import com.example.TestCode.dto.OrderRequest;
-import com.example.TestCode.dto.OrderResponse;
-import com.example.TestCode.dto.PaymentRequest;
-import com.example.TestCode.dto.PaymentResponse;
+import com.example.TestCode.dto.order.OrderRequest;
+import com.example.TestCode.dto.order.OrderResponse;
+import com.example.TestCode.dto.order.PaymentRequest;
+import com.example.TestCode.dto.order.PaymentResponse;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.entity.Product;
 import com.example.TestCode.exception.PaymentRejectedException;

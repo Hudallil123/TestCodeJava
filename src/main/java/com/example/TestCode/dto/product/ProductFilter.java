@@ -1,4 +1,4 @@
-package com.example.TestCode.dto;
+package com.example.TestCode.dto.product;
 
 import lombok.Data;
 

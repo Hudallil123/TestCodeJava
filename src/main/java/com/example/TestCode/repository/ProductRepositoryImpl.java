@@ -1,6 +1,6 @@
 package com.example.TestCode.repository;
 
-import com.example.TestCode.dto.ProductFilter;
+import com.example.TestCode.dto.product.ProductFilter;
 import com.example.TestCode.entity.Product;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

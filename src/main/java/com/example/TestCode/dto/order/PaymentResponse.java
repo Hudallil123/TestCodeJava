@@ -1,4 +1,4 @@
-package com.example.TestCode.dto;
+package com.example.TestCode.dto.order;
 
 import com.example.TestCode.constant.PaymentStatus;
 import lombok.AllArgsConstructor;

@@ -1,8 +1,8 @@
 package com.example.TestCode.service.user;
 
 import com.example.TestCode.constant.MessageConstants;
-import com.example.TestCode.dto.UserRequest;
-import com.example.TestCode.dto.UserResponse;
+import com.example.TestCode.dto.user.UserRequest;
+import com.example.TestCode.dto.user.UserResponse;
 import com.example.TestCode.entity.User;
 import com.example.TestCode.exception.DuplicateResourceException;
 import com.example.TestCode.mapper.UserMapper;

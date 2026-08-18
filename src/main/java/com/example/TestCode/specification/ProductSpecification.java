@@ -1,6 +1,6 @@
 package com.example.TestCode.specification;
 
-import com.example.TestCode.dto.ProductFilter;
+import com.example.TestCode.dto.product.ProductFilter;
 import com.example.TestCode.entity.Product;
 import org.springframework.data.jpa.domain.Specification;
 

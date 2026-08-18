@@ -1,7 +1,7 @@
 package com.example.TestCode.repository;
 
-import com.example.TestCode.dto.ProductDashboard;
-import com.example.TestCode.dto.ProductStockStatus;
+import com.example.TestCode.dto.product.ProductDashboard;
+import com.example.TestCode.dto.product.ProductStockStatus;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.entity.Product;
 import com.example.TestCode.service.product.ProductSummary;

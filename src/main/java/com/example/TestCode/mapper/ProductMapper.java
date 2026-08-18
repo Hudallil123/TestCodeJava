@@ -1,7 +1,7 @@
 package com.example.TestCode.mapper;
 
-import com.example.TestCode.dto.ProductRequest;
-import com.example.TestCode.dto.ProductResponse;
+import com.example.TestCode.dto.product.ProductRequest;
+import com.example.TestCode.dto.product.ProductResponse;
 import com.example.TestCode.entity.Product;
 import org.springframework.stereotype.Component;
 
