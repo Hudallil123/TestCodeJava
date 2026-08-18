@@ -13,9 +13,11 @@ import com.example.TestCode.mapper.OrderMapper;
 import com.example.TestCode.repository.OrderRepository;
 import com.example.TestCode.repository.ProductRepository;
 import com.example.TestCode.service.PaymentService;
+import com.example.TestCode.service.PaymentWorker;
 import com.example.TestCode.service.user.UserOrderProjection;
 import com.example.TestCode.util.EntityFinder;
 import com.example.TestCode.util.PageUtil;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +26,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.concurrent.ExecutorService;
 
 @Service
 @RequiredArgsConstructor
@@ -36,6 +39,55 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
     private final OrderRepository orderRepository;
     private final OrderPaymentService orderPaymentService;
+    private final ThreadPoolTaskExecutor orderPaymentExecutor;
+    private final PaymentWorker paymentWorker;
+
+    @Override
+    public OrderResponse createV2(OrderRequest request) {
+
+        log.info(
+                "Creating order. userId={}, productId={}, quantity={}, thread={}",
+                request.getUserId(),
+                request.getProductId(),
+                request.getQuantity(),
+                Thread.currentThread().getName()
+        );
+
+        // Create order + reserve stock
+        Order order = orderPersistenceService.createOrderV2(request);
+
+        log.info(
+                "Order created. orderId={}, status={}, thread={}",
+                order.getId(),
+                order.getStatus(),
+                Thread.currentThread().getName()
+        );
+
+        // Create payment request
+        PaymentRequest paymentRequest =
+                PaymentRequest.builder()
+                        .orderId(order.getId())
+                        .amount(order.getTotalPrice())
+                        .idempotencyKey(
+                                "ORDER-" + order.getId()
+                        )
+                        .build();
+
+        // Submit payment to worker thread
+        orderPaymentExecutor.execute(
+                () -> paymentWorker.process(paymentRequest)
+        );
+
+        log.info(
+                "Payment task submitted. orderId={}, thread={}",
+                order.getId(),
+                Thread.currentThread().getName()
+        );
+
+        // 5. Return immediately with PENDING
+//        Order pendingOrder = orderPaymentService.getOrder(order.getId());
+        return mapper.toResponse(order);
+    }
 
     @Override
     public OrderResponse create(OrderRequest request) {

@@ -10,6 +10,7 @@ public enum OrderStatus {
 
     PAYMENT_FAILED,
 
-    CANCELLED
+    CANCELLED,
+    PENDING
 
 }

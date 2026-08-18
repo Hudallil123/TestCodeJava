@@ -23,15 +23,19 @@ public class PaymentService {
             fallbackMethod = "paymentFallback"
     )
     @Retry(name = "payment")
-    public PaymentResponse processPayment(
-            PaymentRequest request
-    ) {
-
+    public PaymentResponse processPayment(PaymentRequest request) {
         log.info(
                 "Processing payment. orderId={}, amount={}",
                 request.getOrderId(),
                 request.getAmount()
         );
+
+//        try {
+//            Thread.sleep(5000);
+//        } catch (InterruptedException ex) {
+//            Thread.currentThread().interrupt();
+//            throw new RuntimeException("Payment interrupted", ex);
+//        }
 
         return paymentClient.pay(request);
     }

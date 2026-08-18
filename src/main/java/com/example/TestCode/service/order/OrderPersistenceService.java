@@ -6,6 +6,7 @@ import com.example.TestCode.dto.order.OrderRequest;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.entity.Product;
 import com.example.TestCode.entity.User;
+import com.example.TestCode.exception.ResourceNotFoundException;
 import com.example.TestCode.repository.OrderRepository;
 import com.example.TestCode.repository.ProductRepository;
 import com.example.TestCode.repository.UserRepository;
@@ -25,6 +26,45 @@ public class OrderPersistenceService {
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
     private final OrderRepository orderRepository;
+
+    @Transactional
+    public Order createOrderV2(OrderRequest request) {
+
+        Product product =
+                productRepository.findById(request.getProductId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+
+        int updated =
+                productRepository.decreaseStock(
+                        product.getId(),
+                        request.getQuantity()
+                );
+
+        if (updated == 0) {
+            throw new IllegalStateException("Insufficient stock");
+        }
+
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Order order = new Order();
+
+        order.setUser(user);
+        order.setProduct(product);
+        order.setQuantity(request.getQuantity());
+
+        order.setTotalPrice(
+                product.getPrice()
+                        .multiply(
+                                BigDecimal.valueOf(
+                                        request.getQuantity()
+                                )
+                        )
+        );
+
+        order.setStatus(OrderStatus.PENDING);
+        return orderRepository.save(order);
+    }
 
     @Transactional
     public Order createOrder(OrderRequest request) {

@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import java.util.List;
 
 public interface OrderService {
+    OrderResponse createV2(OrderRequest request);
 
     OrderResponse create(OrderRequest request);
 

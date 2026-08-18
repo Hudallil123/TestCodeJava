@@ -35,6 +35,19 @@ public class OrderController {
 
     }
 
+    @PostMapping("/v2")
+    public ResponseEntity<ApiResponse<OrderResponse>> createV2(
+            @RequestBody OrderRequest request
+    ) {
+
+        OrderResponse response = service.createV2(request);
+
+        return ApiResponseUtil.success(
+                response,
+                MessageConstants.ORDER_CREATED
+        );
+    }
+
     @GetMapping
     public ResponseEntity<ApiResponse<List<OrderResponse>>> findAll(
 
