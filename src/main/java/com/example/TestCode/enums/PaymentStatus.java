@@ -1,4 +1,4 @@
-package com.example.TestCode.constant;
+package com.example.TestCode.enums;
 
 public enum PaymentStatus {
 

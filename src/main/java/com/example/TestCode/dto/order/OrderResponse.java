@@ -1,6 +1,6 @@
 package com.example.TestCode.dto.order;
 
-import com.example.TestCode.constant.OrderStatus;
+import com.example.TestCode.enums.OrderStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

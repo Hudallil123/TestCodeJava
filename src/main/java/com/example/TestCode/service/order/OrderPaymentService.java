@@ -1,6 +1,6 @@
 package com.example.TestCode.service.order;
 
-import com.example.TestCode.constant.OrderStatus;
+import com.example.TestCode.enums.OrderStatus;
 import com.example.TestCode.dto.order.PaymentResponse;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.repository.OrderRepository;

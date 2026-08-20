@@ -1,6 +1,6 @@
 package com.example.TestCode.entity;
 
-import com.example.TestCode.constant.OrderStatus;
+import com.example.TestCode.enums.OrderStatus;
 import jakarta.persistence.*;
 import lombok.*;
 

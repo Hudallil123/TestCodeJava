@@ -1,14 +1,12 @@
 package com.example.TestCode.repository;
 
-import com.example.TestCode.constant.OrderStatus;
-import com.example.TestCode.dto.user.UserOrderSummary;
+import com.example.TestCode.enums.OrderStatus;
 import com.example.TestCode.entity.Order;
 import com.example.TestCode.service.user.UserOrderProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
